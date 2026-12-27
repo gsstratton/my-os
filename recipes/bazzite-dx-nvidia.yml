@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# image will be published to ghcr.io/<user>/<name>
+name: bazzite-dx-nvidia
+# description will be included in the image's metadata
+description: This is my personal OS image based on Bazzite Developer Experience for NVIDIA.
+
+# the base image to build on top of (FROM) and the version tag to use
+base-image: ghcr.io/ublue-os/bazzite-dx-nvidia
+image-version: stable # You can pin to a specific version of Fedora as well
+
+# module configuration, executed in order
+# you can include multiple instances of the same module
+modules:
+  - type: files
+    files:
+      - source: system
+        destination: / # copies files/system/* into the image's root folder /
+
+  - from-file: packages.yaml # shared RPM packages
+  - from-file: flatpaks-system.yaml
+  - from-file: flatpaks-user.yaml
+
+  - type: signing # sets up the policy & signing files for signed images

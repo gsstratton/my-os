@@ -1,0 +1,50 @@
+---
+# System flatpaks, installed for all users
+type: default-flatpaks
+configurations:
+  - scope: system # Flatpark remote only, no apps
+    repo:
+      url: https://dl.flatpark.org/flatpark.flatpakrepo
+      name: flatpark
+      title: Flatpark
+  - notify: true # notify after install/uninstall finishes
+    scope: system
+    # Flathub is used when no repo is specified
+    install:
+      - org.mozilla.firefox
+      - org.gnome.Loupe
+      - com.github.tchx84.Flatseal
+      - de.haeckerfelix.Shortwave
+      - dev.bsnes.bsnes
+      - dev.vencord.Vesktop
+      - fr.handbrake.ghb
+      - io.freetubeapp.FreeTube
+      - io.github.DenysMb.Kontainer
+      - io.github.flattool.Warehouse
+      - io.github.kolunmi.Bazaar
+      - io.github.shiftey.Desktop
+      - io.missioncenter.MissionCenter
+      - io.podman_desktop.PodmanDesktop
+      - it.mijorus.gearlever
+      - net.mediaarea.MediaInfo
+      - org.fedoraproject.MediaWriter
+      - org.fkoehler.KTailctl
+      - org.fooyin.fooyin
+      - org.gnome.Firmware
+      - org.kde.arianna
+      - org.kde.gwenview
+      - org.kde.haruna
+      - org.kde.kcalc
+      - org.kde.kclock
+      - org.kde.kleopatra
+      - org.kde.kweather
+      - org.kde.okular
+      - org.kde.qrca
+      - org.kde.skanpage
+      - org.kde.tokodon
+      - org.kde.yakuake
+      - org.mozilla.thunderbird
+      - org.musicbrainz.Picard
+      - org.qbittorrent.qBittorrent
+      - org.signal.Signal
+      - tv.plex.PlexDesktop

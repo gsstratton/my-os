@@ -1,0 +1,23 @@
+---
+# User flatpaks, grouped by the repo they come from
+type: default-flatpaks
+configurations:
+  - scope: user # Flathub (default), also supplies runtimes
+  - scope: user
+    repo:
+      url: https://dl.flatpark.org/flatpark.flatpakrepo
+      name: flatpark
+      title: Flatpark
+    install:
+      - ai.storyteller.deckcraft
+      - ai.storyteller.gridcraft
+      - ai.storyteller.pdfcraft
+      - ai.storyteller.photocraft
+      - ai.storyteller.wordcraft
+  - scope: user
+    repo:
+      url: https://framefilter.github.io/keyroost-flatpak/keyroost.flatpakrepo
+      name: keyroost
+      title: Keyroost
+    install:
+      - io.github.framefilter.keyroost

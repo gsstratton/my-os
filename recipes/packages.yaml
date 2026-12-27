@@ -1,0 +1,19 @@
+---
+# Shared package list, pulled into each recipe with `from-file: packages.yaml`
+modules:
+  - type: dnf
+    repos:
+      copr:
+      files:
+        - https://repo.vivaldi.com/archive/vivaldi-fedora.repo # Vivaldi RPM repo
+      keys:
+        - https://repo.vivaldi.com/archive/linux_signing_key.pub
+    install:
+      packages:
+        - micro
+        - vivaldi-stable
+    remove:
+      packages:
+        # removing the Firefox RPM in favor of the flatpak below
+        - firefox
+        - firefox-langpacks # dependency of firefox
