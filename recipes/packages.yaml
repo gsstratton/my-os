@@ -3,7 +3,6 @@
 modules:
   - type: dnf
     repos:
-      copr:
       files:
         - https://repo.vivaldi.com/archive/vivaldi-fedora.repo # Vivaldi RPM repo
       keys:
