@@ -1,9 +1,8 @@
 name: bluebuild
 on:
   schedule:
-    - cron:
-        "00 06 * * *" # build at 06:00 UTC every day
-        # (20 minutes after last ublue images start building)
+    - cron: "0 0 * * *" # midnight
+      timezone: "America/New_York" # follows daylight saving time
   push:
     paths-ignore: # don't rebuild if only documentation has changed
       - "**.md"
@@ -27,10 +26,35 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
-          - recipe.yml
+          - bazzite-dx.yml
+          - bazzite-dx-nvidia.yml
     steps:
+      - uses: actions/checkout@v6
+
+      - name: Get base image digest
+        id: base
+        env:
+          RECIPE: recipes/${{ matrix.recipe }}
+        run: |
+          image=$(yq '.["base-image"]' "$RECIPE")
+          tag=$(yq '.["image-version"]' "$RECIPE")
+          digest=$(skopeo inspect --format '{{.Digest}}' "docker://$image:$tag")
+          echo "$digest" > "$HOME/base-digest"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+      # saved only when the job succeeds, so a failed build is retried next run
+      - name: Check whether this base was already built
+        id: built
+        uses: actions/cache@v5
+        with:
+          path: ~/base-digest
+          key: base-${{ matrix.recipe }}-${{ steps.base.outputs.digest }}
+          lookup-only: true
+
       # the build is fully handled by the reusable github action
       - name: Build Custom Image
+        # scheduled runs skip an unchanged base; other triggers always build
+        if: github.event_name != 'schedule' || steps.built.outputs.cache-hit != 'true'
         uses: blue-build/github-action@v1.13
         with:
           recipe: ${{ matrix.recipe }}
