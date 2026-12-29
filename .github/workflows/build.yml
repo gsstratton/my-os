@@ -26,6 +26,8 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
+          - aurora-dx.yml
+          - aurora-dx-nvidia.yml
           - bazzite-dx.yml
           - bazzite-dx-nvidia.yml
     steps:
